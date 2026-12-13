@@ -31,7 +31,7 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_BASE_PATH: /alyusr-phones/
         run: npm run build
 
       - name: Create SPA 404 fallback
