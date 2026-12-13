@@ -5,10 +5,9 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
-export default defineConfig(({command}) => {
-  const basePath = command === 'build' ? '/alyusr-phones/' : '/';
+export default defineConfig(() => {
   return {
-    base: command === 'build' ? '/alyusr-phones/' : '/',
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -16,30 +15,30 @@ export default defineConfig(({command}) => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml'],
         manifest: {
-          id: basePath,
+          id: './',
           name: 'شركة اليسر للهواتف الذكية',
           short_name: 'اليسر للهواتف',
           description: 'متجر شركة اليسر للهواتف الذكية واللابتوبات والأجهزة المنزلية.',
           theme_color: '#1d4ed8',
           background_color: '#ffffff',
           display: 'standalone',
-          start_url: basePath,
-          scope: basePath,
+          start_url: './',
+          scope: './',
           icons: [
             {
-              src: `${basePath}pwa-192x192.png`,
+              src: './pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: `${basePath}pwa-512x512.png`,
+              src: './pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: `${basePath}pwa-maskable-512x512.png`,
+              src: './pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

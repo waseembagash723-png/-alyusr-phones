@@ -30,8 +30,6 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Build production bundle
-        env:
-          VITE_BASE_PATH: /alyusr-phones/
         run: npm run build
 
       - name: Create SPA 404 fallback
