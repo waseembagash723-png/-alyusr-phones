@@ -13,7 +13,7 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml'],
+        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'ad-frame.html'],
         manifest: {
           id: './',
           name: 'شركة اليسر للهواتف الذكية',
@@ -48,6 +48,7 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,webp,svg,woff,woff2}'],
+          navigateFallbackDenylist: [/ad-frame\.html/],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

@@ -13,6 +13,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { AdSlot } from '../components/AdSlot';
 import { ProductCard } from '../components/ProductCard';
 import { ProductVisual } from '../components/ProductVisual';
 import { useStore } from '../context/StoreContext';
@@ -519,6 +520,8 @@ export const ProductDetailsPage: React.FC = () => {
         </div>
       </div>
 
+      <AdSlot variant="double" />
+
       {/* Product Details Tabs */}
       <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-slate-200 bg-slate-50 p-2">
@@ -656,6 +659,8 @@ export const ProductDetailsPage: React.FC = () => {
         </div>
       </section>
 
+      <AdSlot variant="double" />
+
       {/* Related Products */}
       {relatedProducts.length > 0 && (
         <section>
@@ -686,9 +691,10 @@ export const ProductDetailsPage: React.FC = () => {
           className="fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-4"
           onClick={() => setZoomOpen(false)}
         >
-          <img
+          <ProductVisual
             src={activeImage || product.imageKey}
             alt={title}
+            categoryId={product.categoryId}
             className="max-w-full max-h-[85vh] rounded-2xl object-contain bg-white p-2"
           />
         </div>

@@ -5,6 +5,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { WelcomeAdModal } from './components/WelcomeAdModal';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { HomePage } from './pages/HomePage';
 
@@ -54,6 +55,7 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <ScrollToTop />
+      <WelcomeAdModal />
       <Header />
       <CartDrawer />
 

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Filter, SlidersHorizontal, X } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { AdSlot } from '../components/AdSlot';
 import { ProductCard } from '../components/ProductCard';
 import { useStore } from '../context/StoreContext';
 
@@ -127,6 +128,7 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
         <p className="mt-2 text-sm text-slate-600">
           {t('اختر العلامة التجارية لتصفح كافة الأجهزة المتوفرة', 'Select a brand to view all available products')}
         </p>
+        <AdSlot variant="double" className="mt-6" />
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {brands.map((brand) => {
             const count = products.filter((p) => p.brandId === brand.id).length;
@@ -147,6 +149,7 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
             );
           })}
         </div>
+        <AdSlot variant="double" className="mt-8" />
       </div>
     );
   }
@@ -362,7 +365,7 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       {/* Header Banner */}
-      <div className="rounded-2xl bg-slate-950 text-white p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-slate-950 text-white p-6 sm:p-8 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold">{pageTitle}</h1>
           {pageDesc && <p className="mt-1.5 text-sm text-slate-300 max-w-2xl">{pageDesc}</p>}
@@ -372,10 +375,15 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
         </div>
       </div>
 
+      <AdSlot variant="double" className="mb-8" />
+
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <aside className="hidden lg:block lg:col-span-3 rounded-xl border border-slate-200 bg-white p-5 sticky top-32">
-          {FiltersPanel}
+        <aside className="hidden lg:block lg:col-span-3 space-y-6 sticky top-32">
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            {FiltersPanel}
+          </div>
+          <AdSlot variant="single" />
         </aside>
 
         <div className="lg:col-span-9 space-y-5">
@@ -440,6 +448,8 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
               )}
             </>
           )}
+
+          <AdSlot variant="double" className="mt-6" />
         </div>
       </div>
 

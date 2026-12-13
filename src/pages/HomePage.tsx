@@ -28,6 +28,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { AdSlot, PARTNER_OFFERS_AD_URL } from '../components/AdSlot';
 import { ProductCard } from '../components/ProductCard';
 import { ProductVisual } from '../components/ProductVisual';
 import { useStore } from '../context/StoreContext';
@@ -306,6 +307,11 @@ export const HomePage: React.FC = () => {
         )}
       </section>
 
+      {/* AD SLOT 1 */}
+      <div className="max-w-7xl mx-auto px-4 pb-6">
+        <AdSlot variant="double" />
+      </div>
+
       {/* 2. SHOP BY CATEGORY (20 Categories) */}
       <section className="max-w-7xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
@@ -401,6 +407,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* AD SLOT 2 */}
+      <div className="max-w-7xl mx-auto px-4 pt-8">
+        <AdSlot variant="double" />
+      </div>
 
       {/* 4. APPLE STORE ECOSYSTEM */}
       <section className="max-w-7xl mx-auto px-4 py-12">
@@ -500,6 +511,11 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* AD SLOT 3 */}
+      <div className="max-w-7xl mx-auto px-4 pb-8">
+        <AdSlot variant="double" />
+      </div>
+
       {/* 7. SMARTPHONES HUB */}
       <section className="max-w-7xl mx-auto px-4 py-10 border-t border-slate-100">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
@@ -590,6 +606,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* AD SLOT 4 */}
+      <div className="max-w-7xl mx-auto px-4 pt-8">
+        <AdSlot variant="double" />
+      </div>
 
       {/* 9. WHY CHOOSE US */}
       <section className="max-w-7xl mx-auto px-4 py-12">
@@ -732,7 +753,7 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
           <a
-            href="https://asiafilm.org/4/60497e9f96d142334c56f9aa8b8ea220"
+            href={PARTNER_OFFERS_AD_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-950 hover:bg-blue-50 transition-colors whitespace-nowrap shrink-0"
@@ -742,6 +763,11 @@ export const HomePage: React.FC = () => {
           </a>
         </div>
       </section>
+
+      {/* AD SLOT 5 */}
+      <div className="max-w-7xl mx-auto px-4 pt-8">
+        <AdSlot variant="double" />
+      </div>
 
       {/* 11. NEWSLETTER */}
       <section className="max-w-7xl mx-auto px-4 py-12">

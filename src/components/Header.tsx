@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
+  ExternalLink,
   Globe,
   Heart,
   History,
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import { PARTNER_OFFERS_AD_URL } from './AdSlot';
 import { ProductVisual } from './ProductVisual';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -170,19 +172,28 @@ export const Header: React.FC = () => {
             <p className="truncate font-medium">
               {locale === 'ar' ? settings.announcementAr : settings.announcementEn}
             </p>
-            <div className="hidden md:flex items-center gap-4 shrink-0">
-              <Link to="/track-order" className="inline-flex items-center gap-1 hover:text-blue-300 transition-colors whitespace-nowrap">
+            <div className="flex items-center gap-3 md:gap-4 shrink-0">
+              <a
+                href={PARTNER_OFFERS_AD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-amber-300 hover:text-amber-200 transition-colors whitespace-nowrap"
+              >
+                <span>{t('عروض الشركاء', 'Partner Offers')}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <Link to="/track-order" className="hidden md:inline-flex items-center gap-1 hover:text-blue-300 transition-colors whitespace-nowrap">
                 <PackageSearch className="w-3.5 h-3.5" />
                 <span>{t('تتبع الطلب', 'Track Order')}</span>
               </Link>
-              <Link to="/branches" className="inline-flex items-center gap-1 hover:text-blue-300 transition-colors whitespace-nowrap">
+              <Link to="/branches" className="hidden md:inline-flex items-center gap-1 hover:text-blue-300 transition-colors whitespace-nowrap">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{t('الفروع', 'Branches')}</span>
               </Link>
               <button
                 type="button"
                 onClick={toggleLocale}
-                className="inline-flex items-center gap-1 font-semibold hover:text-blue-300 transition-colors whitespace-nowrap"
+                className="hidden md:inline-flex items-center gap-1 font-semibold hover:text-blue-300 transition-colors whitespace-nowrap"
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>{locale === 'ar' ? 'English' : 'العربية'}</span>
