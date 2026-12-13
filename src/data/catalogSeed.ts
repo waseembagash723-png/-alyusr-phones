@@ -12,12 +12,12 @@ import type {
 } from '../types/store';
 
 export const STUDIO_IMAGES = {
-  heroPhone: '/src/assets/images/hero_flagship_phone_1797088555903.jpg',
-  heroLaptop: '/src/assets/images/hero_laptop_studio_1797088557539.jpg',
-  phonePro: '/src/assets/images/product_smartphone_pro_1797088557119.jpg',
-  laptopPro: '/src/assets/images/product_laptop_ultrabook_1797088557866.jpg',
-  audioWatch: '/src/assets/images/product_audio_watch_1797088558280.jpg',
-  homeAppliance: '/src/assets/images/product_home_appliance_1797088559324.jpg',
+  heroPhone: './src/assets/images/hero_flagship_phone_1797088555903.jpg',
+  heroLaptop: './src/assets/images/hero_laptop_studio_1797088557539.jpg',
+  phonePro: './src/assets/images/product_smartphone_pro_1797088557119.jpg',
+  laptopPro: './src/assets/images/product_laptop_ultrabook_1797088557866.jpg',
+  audioWatch: './src/assets/images/product_audio_watch_1797088558280.jpg',
+  homeAppliance: './src/assets/images/product_home_appliance_1797088559324.jpg',
 } as const;
 
 export const DEFAULT_SETTINGS: StoreSettings = {
