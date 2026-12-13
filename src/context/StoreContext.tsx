@@ -106,9 +106,33 @@ const LS_WISHLIST = 'techstore_guest_wishlist';
 const LS_RECENT = 'techstore_recently_viewed';
 const LS_SEARCH = 'techstore_search_history';
 
+function safeStorageGet(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage restriction errors in private browsing or sandboxed iframes
+  }
+}
+
+function safeStorageRemove(key: string): void {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Ignore storage restriction errors
+  }
+}
+
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [locale, setLocaleState] = useState<Locale>(() => {
-    const saved = localStorage.getItem(LS_LOCALE);
+    const saved = safeStorageGet(LS_LOCALE);
     return saved === 'en' ? 'en' : 'ar';
   });
 
@@ -130,7 +154,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
-      const raw = localStorage.getItem(LS_CART);
+      const raw = safeStorageGet(LS_CART);
       return raw ? (JSON.parse(raw) as CartItem[]) : [];
     } catch {
       return [];
@@ -140,7 +164,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem(LS_WISHLIST);
+      const raw = safeStorageGet(LS_WISHLIST);
       return raw ? (JSON.parse(raw) as string[]) : [];
     } catch {
       return [];
@@ -149,7 +173,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const [recentlyViewedIds, setRecentlyViewedIds] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem(LS_RECENT);
+      const raw = safeStorageGet(LS_RECENT);
       return raw ? (JSON.parse(raw) as string[]) : [];
     } catch {
       return [];
@@ -158,7 +182,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const [searchHistory, setSearchHistory] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem(LS_SEARCH);
+      const raw = safeStorageGet(LS_SEARCH);
       return raw ? (JSON.parse(raw) as string[]) : [];
     } catch {
       return [];
@@ -180,7 +204,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = dir;
-    localStorage.setItem(LS_LOCALE, locale);
+    safeStorageSet(LS_LOCALE, locale);
   }, [locale, dir]);
 
   const setLocale = useCallback((loc: Locale) => {
@@ -249,7 +273,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           ]);
 
           // Merge any guest cart items into cloud cart once
-          const guestRaw = localStorage.getItem(LS_CART);
+          const guestRaw = safeStorageGet(LS_CART);
           const guestCart: CartItem[] = guestRaw ? JSON.parse(guestRaw) : [];
           if (guestCart.length > 0) {
             const merged = [...cloudCart];
@@ -263,13 +287,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 await upsertUserCartItem(currentUser.uid, gItem);
               }
             }
-            localStorage.removeItem(LS_CART);
+            safeStorageRemove(LS_CART);
             setCart(merged);
           } else {
             setCart(cloudCart);
           }
 
-          const guestWishRaw = localStorage.getItem(LS_WISHLIST);
+          const guestWishRaw = safeStorageGet(LS_WISHLIST);
           const guestWish: string[] = guestWishRaw ? JSON.parse(guestWishRaw) : [];
           if (guestWish.length > 0) {
             const mergedWish = Array.from(new Set([...cloudWish, ...guestWish]));
@@ -278,7 +302,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 await setUserWishlistItem(currentUser.uid, pid, true);
               }
             }
-            localStorage.removeItem(LS_WISHLIST);
+            safeStorageRemove(LS_WISHLIST);
             setWishlistIds(mergedWish);
           } else {
             setWishlistIds(cloudWish);
@@ -289,9 +313,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       } else {
         setIsAdmin(false);
         try {
-          const rawCart = localStorage.getItem(LS_CART);
+          const rawCart = safeStorageGet(LS_CART);
           setCart(rawCart ? JSON.parse(rawCart) : []);
-          const rawWish = localStorage.getItem(LS_WISHLIST);
+          const rawWish = safeStorageGet(LS_WISHLIST);
           setWishlistIds(rawWish ? JSON.parse(rawWish) : []);
         } catch {
           setCart([]);
@@ -359,7 +383,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           next = [...prev, updatedItem];
         }
         if (!user) {
-          localStorage.setItem(LS_CART, JSON.stringify(next));
+          safeStorageSet(LS_CART, JSON.stringify(next));
         }
         return next;
       });
@@ -389,7 +413,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           return item;
         });
         if (!user) {
-          localStorage.setItem(LS_CART, JSON.stringify(next));
+          safeStorageSet(LS_CART, JSON.stringify(next));
         }
         return next;
       });
@@ -405,7 +429,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setCart((prev) => {
         const next = prev.filter((i) => i.id !== itemId);
         if (!user) {
-          localStorage.setItem(LS_CART, JSON.stringify(next));
+          safeStorageSet(LS_CART, JSON.stringify(next));
         }
         return next;
       });
@@ -419,7 +443,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const clearCart = useCallback(async () => {
     setCart([]);
-    localStorage.removeItem(LS_CART);
+    safeStorageRemove(LS_CART);
     if (user) {
       await clearUserCart(user.uid);
     }
@@ -438,7 +462,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         : [...wishlistIds, productId];
       setWishlistIds(next);
       if (!user) {
-        localStorage.setItem(LS_WISHLIST, JSON.stringify(next));
+        safeStorageSet(LS_WISHLIST, JSON.stringify(next));
       } else {
         await setUserWishlistItem(user.uid, productId, !exists);
       }
@@ -459,7 +483,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const trackProductView = useCallback((productId: string) => {
     setRecentlyViewedIds((prev) => {
       const next = [productId, ...prev.filter((id) => id !== productId)].slice(0, 10);
-      localStorage.setItem(LS_RECENT, JSON.stringify(next));
+      safeStorageSet(LS_RECENT, JSON.stringify(next));
       return next;
     });
   }, []);
@@ -469,14 +493,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (!clean) return;
     setSearchHistory((prev) => {
       const next = [clean, ...prev.filter((item) => item !== clean)].slice(0, 8);
-      localStorage.setItem(LS_SEARCH, JSON.stringify(next));
+      safeStorageSet(LS_SEARCH, JSON.stringify(next));
       return next;
     });
   }, []);
 
   const clearSearchHistory = useCallback(() => {
     setSearchHistory([]);
-    localStorage.removeItem(LS_SEARCH);
+    safeStorageRemove(LS_SEARCH);
   }, []);
 
   const cartCount = useMemo(

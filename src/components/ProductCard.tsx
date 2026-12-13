@@ -86,11 +86,11 @@ export const ProductCard: React.FC<Props> = ({ product, compact = false }) => {
           <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1 font-semibold text-slate-800 font-mono-num">
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              {product.rating.toFixed(1)}
+              {Number(product.rating ?? 5).toFixed(1)}
             </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono-num">
-              ({product.reviewCount} {t('مراجعة', 'reviews')})
+              ({product.reviewCount ?? 0} {t('مراجعة', 'reviews')})
             </span>
             <span aria-hidden="true">·</span>
             <span className={product.stock > 0 ? 'text-emerald-700 font-medium' : 'text-red-600 font-medium'}>
