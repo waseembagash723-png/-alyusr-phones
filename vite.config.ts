@@ -6,10 +6,9 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(({command}) => {
-  const basePath =
-    process.env.VITE_BASE_PATH || (command === 'build' ? '/alyusr-phones/' : '/');
+  const basePath = command === 'build' ? '/alyusr-phones/' : '/';
   return {
-    base: basePath,
+    base: command === 'build' ? '/alyusr-phones/' : '/',
     plugins: [
       react(),
       tailwindcss(),
