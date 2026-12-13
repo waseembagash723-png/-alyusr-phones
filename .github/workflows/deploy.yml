@@ -30,10 +30,14 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Build production bundle
+        env:
+          NODE_ENV: production
         run: npm run build
 
-      - name: Create SPA 404 fallback
-        run: cp dist/index.html dist/404.html
+      - name: Create SPA 404 fallback and disable Jekyll
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
 
       - name: Upload artifact to GitHub Pages
         uses: actions/upload-pages-artifact@v3

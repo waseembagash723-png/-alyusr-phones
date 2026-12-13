@@ -59,5 +59,26 @@
       </script>
       <script data-cfasync="false" src="https://bauval.org/22/66f0794f7808b6ffdcee3ab4eee0bc14"></script>
     </div>
+    <script>
+      (function () {
+        var devEntry = document.querySelector('script[src$="main.tsx"]');
+        if (!devEntry) return;
+        function checkAndRedirect() {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount > 0) return;
+          fetch('./dist/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok && window.location.pathname.indexOf('/dist/') === -1) {
+                window.location.replace('./dist/index.html' + window.location.hash);
+              }
+            })
+            .catch(function () {});
+        }
+        devEntry.addEventListener('error', checkAndRedirect);
+        window.addEventListener('load', function () {
+          setTimeout(checkAndRedirect, 1200);
+        });
+      })();
+    </script>
   </body>
 </html>
