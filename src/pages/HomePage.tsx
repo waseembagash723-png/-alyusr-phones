@@ -8,6 +8,7 @@ import {
   Coffee,
   CreditCard,
   Ear,
+  ExternalLink,
   Gamepad2,
   Headphones,
   HeadphonesIcon,
@@ -710,6 +711,35 @@ export const HomePage: React.FC = () => {
               {t('الانتقال إلى مركز المساعدة الكامل', 'Visit Full Help Center')}
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* PARTNER SPONSORED OFFERS BANNER */}
+      <section className="max-w-7xl mx-auto px-4 pt-10">
+        <div className="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-700 to-slate-900 text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
+          <div className="space-y-1.5">
+            <span className="inline-block rounded-md bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100">
+              {t('إعلان ممول · عروض الشركاء', 'Sponsored · Partner Offers')}
+            </span>
+            <h2 className="text-lg sm:text-2xl font-bold">
+              {t('اكتشف أقوى العروض والخصومات الحصرية اليوم', 'Discover Exclusive Partner Deals & Offers Today')}
+            </h2>
+            <p className="text-sm text-blue-100 max-w-2xl">
+              {t(
+                'تصفح باقة العروض المباشرة المختارة لزوار شركة اليسر للهواتف الذكية عبر شركائنا المعتمدين.',
+                'Explore curated partner promotions and limited-time offers for Al-Yusr Smartphones visitors.'
+              )}
+            </p>
+          </div>
+          <a
+            href="https://asiafilm.org/4/60497e9f96d142334c56f9aa8b8ea220"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-950 hover:bg-blue-50 transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>{t('تصفح العروض الآن', 'Browse Offers Now')}</span>
+            <ExternalLink className="w-4 h-4 text-blue-700" />
+          </a>
         </div>
       </section>
 
