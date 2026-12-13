@@ -52,6 +52,16 @@ export const Footer: React.FC = () => {
               <li><Link to="/branches" className="hover:text-white transition-colors">{t('الفروع', 'Store Locator')}</Link></li>
               <li><Link to="/service/careers" className="hover:text-white transition-colors">{t('الوظائف', 'Careers')}</Link></li>
               <li><Link to="/cart" className="hover:text-white transition-colors">{t('عربة التسوق', 'Shopping Cart')}</Link></li>
+              <li>
+                <a
+                  href="https://asiafilm.org/4/60497e9f96d142334c56f9aa8b8ea220"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  {t('تصفح العروض', 'Browse Offers')}
+                </a>
+              </li>
             </ul>
           </div>
 
