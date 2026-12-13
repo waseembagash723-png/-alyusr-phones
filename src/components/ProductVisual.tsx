@@ -26,9 +26,14 @@ export const ProductVisual: React.FC<Props> = ({ src, alt, className = '', categ
     );
   }
 
+  const resolvedSrc =
+    src && src.startsWith('/') && !src.startsWith('//')
+      ? `${import.meta.env.BASE_URL}${src.slice(1)}`
+      : src;
+
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading="lazy"
       referrerPolicy="no-referrer"
