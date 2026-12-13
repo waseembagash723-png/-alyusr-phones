@@ -340,8 +340,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [locale, notify]);
 
   const signOutUser = useCallback(async () => {
-    await signOut(auth);
-    notify(locale === 'ar' ? 'تم تسجيل الخروج' : 'Signed out', 'info');
+    try {
+      await signOut(auth);
+      notify(locale === 'ar' ? 'تم تسجيل الخروج' : 'Signed out', 'info');
+    } catch (error) {
+      console.error('Sign out failed:', error);
+    }
   }, [locale, notify]);
 
   const addToCart = useCallback(
@@ -389,7 +393,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       });
 
       if (user && updatedItem) {
-        await upsertUserCartItem(user.uid, updatedItem);
+        try {
+          await upsertUserCartItem(user.uid, updatedItem);
+        } catch (err) {
+          console.error('Cart sync error:', err);
+        }
       }
       notify(
         locale === 'ar'
@@ -418,7 +426,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return next;
       });
       if (user && updatedItem) {
-        await upsertUserCartItem(user.uid, updatedItem);
+        try {
+          await upsertUserCartItem(user.uid, updatedItem);
+        } catch (err) {
+          console.error('Cart update error:', err);
+        }
       }
     },
     [user]
@@ -434,7 +446,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return next;
       });
       if (user) {
-        await removeUserCartItem(user.uid, itemId);
+        try {
+          await removeUserCartItem(user.uid, itemId);
+        } catch (err) {
+          console.error('Cart delete error:', err);
+        }
       }
       notify(locale === 'ar' ? 'تم حذف المنتج من السلة' : 'Removed from cart', 'info');
     },
@@ -445,7 +461,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCart([]);
     safeStorageRemove(LS_CART);
     if (user) {
-      await clearUserCart(user.uid);
+      try {
+        await clearUserCart(user.uid);
+      } catch (err) {
+        console.error('Cart clear error:', err);
+      }
     }
   }, [user]);
 
@@ -464,7 +484,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (!user) {
         safeStorageSet(LS_WISHLIST, JSON.stringify(next));
       } else {
-        await setUserWishlistItem(user.uid, productId, !exists);
+        try {
+          await setUserWishlistItem(user.uid, productId, !exists);
+        } catch (err) {
+          console.error('Wishlist sync error:', err);
+        }
       }
       notify(
         exists

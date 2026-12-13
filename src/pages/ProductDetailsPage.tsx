@@ -253,10 +253,10 @@ export const ProductDetailsPage: React.FC = () => {
             <div className="mt-3 flex items-center gap-3 text-sm">
               <span className="inline-flex items-center gap-1 font-bold text-slate-900 font-mono-num">
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                {product.rating.toFixed(1)}
+                {Number(product.rating ?? 5).toFixed(1)}
               </span>
               <span className="text-slate-500">
-                ({product.reviewCount + reviews.length} {t('تقييم', 'reviews')})
+                ({(product.reviewCount ?? 0) + reviews.length} {t('تقييم', 'reviews')})
               </span>
             </div>
           </div>

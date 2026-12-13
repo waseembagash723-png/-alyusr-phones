@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Filter, SlidersHorizontal, X } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AdSlot } from '../components/AdSlot';
@@ -27,6 +27,15 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
   const [sortBy, setSortBy] = useState<'newest' | 'bestseller' | 'price_asc' | 'price_desc' | 'rating'>('bestseller');
   const [pageSize, setPageSize] = useState(8);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  useEffect(() => {
+    setSelectedBrand(initialBrandParam || brandId || 'all');
+    setSelectedColor('all');
+    setSelectedStorage('all');
+    setSelectedRam('all');
+    setSelectedScreen('all');
+    setSelectedProcessor('all');
+  }, [categoryId, brandId, initialBrandParam]);
 
   const currentCategory = categories.find((c) => c.id === categoryId);
   const currentBrand = brands.find((b) => b.id === brandId);
@@ -87,20 +96,20 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
   const filteredProducts = useMemo(() => {
     let list = baseProducts.filter((p) => {
       if (selectedBrand !== 'all' && mode !== 'brand' && p.brandId !== selectedBrand) return false;
-      if (p.price > maxPrice) return false;
+      if (Number(p.price ?? 0) > maxPrice) return false;
       if (selectedColor !== 'all' && !p.colors?.includes(selectedColor)) return false;
       if (selectedStorage !== 'all' && !p.storages?.includes(selectedStorage)) return false;
       if (selectedRam !== 'all' && !p.rams?.includes(selectedRam)) return false;
       if (selectedScreen !== 'all' && p.screenSize !== selectedScreen) return false;
       if (selectedProcessor !== 'all' && p.processor !== selectedProcessor) return false;
-      if (p.rating < minRating) return false;
-      if (inStockOnly && p.stock <= 0) return false;
+      if (Number(p.rating ?? 5) < minRating) return false;
+      if (inStockOnly && (p.stock ?? 0) <= 0) return false;
       return true;
     });
 
-    if (sortBy === 'price_asc') list.sort((a, b) => a.price - b.price);
-    else if (sortBy === 'price_desc') list.sort((a, b) => b.price - a.price);
-    else if (sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
+    if (sortBy === 'price_asc') list.sort((a, b) => Number(a.price ?? 0) - Number(b.price ?? 0));
+    else if (sortBy === 'price_desc') list.sort((a, b) => Number(b.price ?? 0) - Number(a.price ?? 0));
+    else if (sortBy === 'rating') list.sort((a, b) => Number(b.rating ?? 5) - Number(a.rating ?? 5));
     else if (sortBy === 'bestseller') list.sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
 
     return list;

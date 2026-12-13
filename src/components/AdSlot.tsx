@@ -47,9 +47,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({ variant = 'double', className = 
             src={frameSrc}
             width={300}
             height={250}
-            scrolling="no"
-            frameBorder={0}
-            className="w-[300px] h-[250px] border-0"
+            className="w-[300px] h-[250px] border-0 overflow-hidden block"
           />
         </div>
 
@@ -60,9 +58,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({ variant = 'double', className = 
               src={frameSrc}
               width={300}
               height={250}
-              scrolling="no"
-              frameBorder={0}
-              className="w-[300px] h-[250px] border-0"
+              className="w-[300px] h-[250px] border-0 overflow-hidden block"
             />
           </div>
         )}
