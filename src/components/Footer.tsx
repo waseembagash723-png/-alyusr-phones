@@ -2,6 +2,7 @@ import React from 'react';
 import { Mail, Phone, Smartphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import { AD_PLACEMENT_ID, PARTNER_OFFERS_AD_URL } from './AdSlot';
 import { PWAInstallButton } from './PWAInstallButton';
 
 export const Footer: React.FC = () => {
@@ -9,7 +10,7 @@ export const Footer: React.FC = () => {
   const storeName = locale === 'ar' ? settings.storeNameAr : settings.storeNameEn;
 
   return (
-    <footer className="bg-slate-950 text-slate-300 pt-14 pb-24 md:pb-12 border-t border-slate-800">
+    <footer className="bg-slate-950 text-slate-300 pt-14 pb-36 md:pb-24 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand & App */}
@@ -54,10 +55,11 @@ export const Footer: React.FC = () => {
               <li><Link to="/cart" className="hover:text-white transition-colors">{t('عربة التسوق', 'Shopping Cart')}</Link></li>
               <li>
                 <a
-                  href="https://asiafilm.org/4/60497e9f96d142334c56f9aa8b8ea220"
+                  href={PARTNER_OFFERS_AD_URL}
+                  data-ad-placement={AD_PLACEMENT_ID}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="font-bold text-amber-300 hover:text-amber-200 transition-colors"
                 >
                   {t('تصفح العروض', 'Browse Offers')}
                 </a>

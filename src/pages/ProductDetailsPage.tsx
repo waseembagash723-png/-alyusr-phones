@@ -520,7 +520,7 @@ export const ProductDetailsPage: React.FC = () => {
         </div>
       </div>
 
-      <AdSlot variant="double" />
+      <AdSlot variant="triple" />
 
       {/* Product Details Tabs */}
       <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
@@ -659,7 +659,7 @@ export const ProductDetailsPage: React.FC = () => {
         </div>
       </section>
 
-      <AdSlot variant="double" />
+      <AdSlot variant="triple" />
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (

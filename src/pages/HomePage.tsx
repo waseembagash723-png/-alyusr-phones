@@ -309,7 +309,7 @@ export const HomePage: React.FC = () => {
 
       {/* AD SLOT 1 */}
       <div className="max-w-7xl mx-auto px-4 pb-6">
-        <AdSlot variant="double" />
+        <AdSlot variant="triple" />
       </div>
 
       {/* 2. SHOP BY CATEGORY (20 Categories) */}
@@ -410,7 +410,7 @@ export const HomePage: React.FC = () => {
 
       {/* AD SLOT 2 */}
       <div className="max-w-7xl mx-auto px-4 pt-8">
-        <AdSlot variant="double" />
+        <AdSlot variant="triple" />
       </div>
 
       {/* 4. APPLE STORE ECOSYSTEM */}
@@ -450,6 +450,10 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      <div className="max-w-7xl mx-auto px-4 pb-8">
+        <AdSlot variant="strip" />
+      </div>
 
       {/* 5. BEST SELLERS WITH DYNAMIC TABS */}
       <section className="bg-slate-50 py-12 border-y border-slate-200/70">
@@ -513,7 +517,7 @@ export const HomePage: React.FC = () => {
 
       {/* AD SLOT 3 */}
       <div className="max-w-7xl mx-auto px-4 pb-8">
-        <AdSlot variant="double" />
+        <AdSlot variant="triple" />
       </div>
 
       {/* 7. SMARTPHONES HUB */}
@@ -551,6 +555,10 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      <div className="max-w-7xl mx-auto px-4 pb-8">
+        <AdSlot variant="strip" />
+      </div>
 
       {/* 8. LAPTOPS, ACCESSORIES & HOME APPLIANCES SHOWCASE */}
       <section className="bg-slate-50 py-12 border-y border-slate-200/70">
@@ -609,7 +617,7 @@ export const HomePage: React.FC = () => {
 
       {/* AD SLOT 4 */}
       <div className="max-w-7xl mx-auto px-4 pt-8">
-        <AdSlot variant="double" />
+        <AdSlot variant="triple" />
       </div>
 
       {/* 9. WHY CHOOSE US */}
@@ -665,6 +673,10 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      <div className="max-w-7xl mx-auto px-4 pb-8">
+        <AdSlot variant="strip" />
+      </div>
 
       {/* 10. FAQ SECTION */}
       <section className="bg-slate-50 py-12 border-t border-slate-200/70">
@@ -766,7 +778,7 @@ export const HomePage: React.FC = () => {
 
       {/* AD SLOT 5 */}
       <div className="max-w-7xl mx-auto px-4 pt-8">
-        <AdSlot variant="double" />
+        <AdSlot variant="triple" />
       </div>
 
       {/* 11. NEWSLETTER */}

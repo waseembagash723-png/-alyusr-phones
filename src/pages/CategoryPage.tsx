@@ -137,7 +137,7 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
         <p className="mt-2 text-sm text-slate-600">
           {t('اختر العلامة التجارية لتصفح كافة الأجهزة المتوفرة', 'Select a brand to view all available products')}
         </p>
-        <AdSlot variant="double" className="mt-6" />
+        <AdSlot variant="triple" className="mt-6" />
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {brands.map((brand) => {
             const count = products.filter((p) => p.brandId === brand.id).length;
@@ -158,7 +158,7 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
             );
           })}
         </div>
-        <AdSlot variant="double" className="mt-8" />
+        <AdSlot variant="triple" className="mt-8" />
       </div>
     );
   }
@@ -384,7 +384,7 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
         </div>
       </div>
 
-      <AdSlot variant="double" className="mb-8" />
+      <AdSlot variant="triple" className="mb-8" />
 
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -458,7 +458,7 @@ export const CategoryPage: React.FC<{ mode?: 'category' | 'brand' | 'brands' | '
             </>
           )}
 
-          <AdSlot variant="double" className="mt-6" />
+          <AdSlot variant="triple" className="mt-6" />
         </div>
       </div>
 

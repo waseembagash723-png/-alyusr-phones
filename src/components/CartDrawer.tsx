@@ -2,6 +2,7 @@ import React from 'react';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
+import { AdSlot } from './AdSlot';
 import { ProductVisual } from './ProductVisual';
 
 export const CartDrawer: React.FC = () => {
@@ -123,6 +124,8 @@ export const CartDrawer: React.FC = () => {
               </div>
             ))
           )}
+
+          <AdSlot variant="strip" className="mt-4" />
         </div>
 
         {cart.length > 0 && (

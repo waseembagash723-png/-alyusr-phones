@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PARTNER_OFFERS_AD_URL } from './AdSlot';
+import { AD_PLACEMENT_ID, PARTNER_OFFERS_AD_URL } from './AdSlot';
 
 export const WelcomeAdModal: React.FC = () => {
   const { t } = useStore();
@@ -34,6 +34,7 @@ export const WelcomeAdModal: React.FC = () => {
       role="dialog"
       aria-modal="true"
       aria-label={t('إعلان ترحيبي', 'Welcome Sponsored Ad')}
+      data-ad-placement={AD_PLACEMENT_ID}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
       onClick={() => setOpen(false)}
     >
@@ -68,6 +69,7 @@ export const WelcomeAdModal: React.FC = () => {
                 src={frameSrc}
                 width={300}
                 height={250}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 className="w-[300px] h-[250px] border-0 overflow-hidden block"
               />
             </div>
@@ -78,6 +80,7 @@ export const WelcomeAdModal: React.FC = () => {
                 src={frameSrc}
                 width={300}
                 height={250}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 className="w-[300px] h-[250px] border-0 overflow-hidden block"
               />
             </div>

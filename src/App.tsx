@@ -1,10 +1,12 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AdSlot } from './components/AdSlot';
 import { CartDrawer } from './components/CartDrawer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { StickyAdBar } from './components/StickyAdBar';
 import { WelcomeAdModal } from './components/WelcomeAdModal';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { HomePage } from './pages/HomePage';
@@ -59,6 +61,12 @@ function AppShell() {
       <Header />
       <CartDrawer />
 
+      {/* Global Top Ads — visible across 100% of routes */}
+      <div className="max-w-7xl mx-auto w-full px-4 pt-4 space-y-3">
+        <AdSlot variant="strip" />
+        <AdSlot variant="triple" />
+      </div>
+
       <main className="flex-1">
         <Suspense
           fallback={
@@ -87,7 +95,14 @@ function AppShell() {
         </Suspense>
       </main>
 
+      {/* Global Bottom Ads — visible across 100% of routes */}
+      <div className="max-w-7xl mx-auto w-full px-4 py-6 space-y-3">
+        <AdSlot variant="strip" />
+        <AdSlot variant="triple" />
+      </div>
+
       <Footer />
+      <StickyAdBar />
       <OfflineIndicator locale={locale} />
     </div>
   );
