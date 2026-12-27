@@ -69,6 +69,8 @@ export const WelcomeAdModal: React.FC = () => {
                 src={frameSrc}
                 width={300}
                 height={250}
+                loading="eager"
+                referrerPolicy="no-referrer-when-downgrade"
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 className="w-[300px] h-[250px] border-0 overflow-hidden block"
               />
@@ -80,6 +82,8 @@ export const WelcomeAdModal: React.FC = () => {
                 src={frameSrc}
                 width={300}
                 height={250}
+                loading="eager"
+                referrerPolicy="no-referrer-when-downgrade"
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 className="w-[300px] h-[250px] border-0 overflow-hidden block"
               />

@@ -3,31 +3,156 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
     <meta name="ad-placement-id" content="32841069" />
     <style>
       html, body {
         margin: 0;
         padding: 0;
+        width: 300px;
+        height: 250px;
+        position: relative;
+        overflow: hidden;
+        background: #0f172a;
+        font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      }
+
+      #ad-fallback {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 16px;
+        box-sizing: border-box;
+        text-align: center;
+        text-decoration: none;
+        color: #ffffff;
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      }
+
+      #ad-fallback .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #f59e0b;
+        color: #0f172a;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+
+      #ad-fallback .title {
+        margin: 8px 0 4px;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      #ad-fallback .subtitle {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.45;
+        color: #dbeafe;
+      }
+
+      #ad-fallback .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
-        height: 100%;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #facc15;
+        color: #0f172a;
+        font-size: 13px;
+        font-weight: 800;
+        box-sizing: border-box;
+      }
+
+      #ad-fallback:hover .cta {
+        background: #fde047;
+      }
+
+      #ad-stage {
+        position: relative;
+        z-index: 2;
+        width: 300px;
+        height: 250px;
         display: flex;
         align-items: center;
         justify-content: center;
         background: transparent;
-        overflow: hidden;
+      }
+
+      #ad-stage iframe,
+      #ad-stage img,
+      #ad-stage video,
+      #ad-stage object,
+      #ad-stage embed {
+        max-width: 300px;
+        max-height: 250px;
+        border: 0;
       }
     </style>
   </head>
   <body data-ad-placement="32841069">
+    <!-- Real monetized Smartlink fallback (shown automatically if VPN/DNS blocks bauval.org or returns empty fill) -->
+    <a
+      id="ad-fallback"
+      href="https://asiafilm.org/4/60497e9f96d142334c56f9aa8b8ea220"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-ad-placement="32841069"
+    >
+      <span class="badge">إعلان ممول · عرض مباشر</span>
+      <div>
+        <div class="title">اكتشف أحدث العروض والخصومات الحصرية</div>
+        <p class="subtitle">تصفح العروض المباشرة الممولة المتاحة الآن لزوار شركة اليسر</p>
+      </div>
+      <span class="cta">مشاهدة العرض الآن ↗</span>
+    </a>
+
+    <!-- Primary Live Adsterra 300x250 Script Unit -->
+    <div id="ad-stage">
+      <script>
+        var atOptions = {
+          'key' : '66f0794f7808b6ffdcee3ab4eee0bc14',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script
+        data-cfasync="false"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://bauval.org/22/66f0794f7808b6ffdcee3ab4eee0bc14"
+        onerror="document.getElementById('ad-stage').style.display='none';"
+      ></script>
+    </div>
+
     <script>
-      atOptions = {
-        'key' : '66f0794f7808b6ffdcee3ab4eee0bc14',
-        'format' : 'iframe',
-        'height' : 250,
-        'width' : 300,
-        'params' : {}
-      };
+      (function () {
+        var stage = document.getElementById('ad-stage');
+        if (!stage) return;
+
+        function hasRenderedCreative() {
+          return Boolean(
+            stage.querySelector('iframe, img, video, object, embed, canvas')
+          );
+        }
+
+        // If Adsterra script is blocked or returns no-fill (common on VPNs),
+        // hide the empty overlay so clicks pass cleanly to the real Smartlink card.
+        setTimeout(function () {
+          if (!hasRenderedCreative()) {
+            stage.style.display = 'none';
+          }
+        }, 4000);
+      })();
     </script>
-    <script data-cfasync="false" src="https://bauval.org/22/66f0794f7808b6ffdcee3ab4eee0bc14"></script>
   </body>
 </html>

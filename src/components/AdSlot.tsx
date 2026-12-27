@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
@@ -12,7 +12,14 @@ interface AdSlotProps {
 
 export const AdSlot: React.FC<AdSlotProps> = ({ variant = 'double', className = '' }) => {
   const { t } = useStore();
+  const [reloadTick, setReloadTick] = useState(0);
   const frameSrc = `${import.meta.env.BASE_URL}ad-frame.html`;
+
+  useEffect(() => {
+    const handleOnline = () => setReloadTick((n) => n + 1);
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, []);
 
   if (variant === 'strip') {
     return (
@@ -85,10 +92,13 @@ export const AdSlot: React.FC<AdSlotProps> = ({ variant = 'double', className = 
             className="w-[300px] h-[250px] max-w-full rounded-xl overflow-hidden border border-slate-200 bg-white flex items-center justify-center shadow-xs"
           >
             <iframe
+              key={`${reloadTick}-${idx}`}
               title={`Sponsored Ad Unit ${idx + 1}`}
               src={frameSrc}
               width={300}
               height={250}
+              loading="eager"
+              referrerPolicy="no-referrer-when-downgrade"
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               className="w-[300px] h-[250px] border-0 overflow-hidden block"
             />
